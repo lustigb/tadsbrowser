@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TADS session browser</title>
+<meta name="description" content="Web version of the TADS data browser: one hippocampal recording session (TinyTim 12/07) with behavior video, spikes, LFP, and Bayesian decoding computed live in the page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #f4f4f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #1d1d1f; --grip: #1d1d1f; --ctl: #1d1d1f; --ctl2: #1d1d1f;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  .resizer::after { height: 3px !important; }
+  .vresizer::after { width: 3px !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-size: 13px; }
+  #app { display: flex; flex-direction: column; height: 100vh; padding: 6px; }
+  #app > #bar { margin-bottom: 6px; } #app > #overview { margin-top: 6px; flex: 0 0 64px; }
+  #strips { flex: 1 1 0; }
+  #top { flex: 0 0 auto; }
+  .tpanel.tcollapsed { flex: 0 0 24px !important; cursor: pointer; }
+  .tpanel.tcollapsed > :not(.head):not(.vlabel) { display: none !important; }
+  .tpanel.tcollapsed .head { left: 1px; }
+  .tpanel.tcollapsed .head .label { display: none; }
+  .foot { position: absolute; left: 6px; bottom: 5px; z-index: 3; display: flex; gap: 4px; }
+  .foot.footRight { flex-direction: column; align-items: stretch; }   /* stacked, bottom-left */
+  .tpanel.tcollapsed .foot { display: none !important; }
+  .tpanel .vlabel { display: none; position: absolute; top: 30px; left: 4px; writing-mode: vertical-rl; font-size: 12px; font-weight: 600; color: #888; }
+  .tpanel.tcollapsed .vlabel { display: block; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; position: relative; overflow: hidden; }
+  .label { position: absolute; top: 3px; left: 6px; font-size: 11px; color: var(--muted); pointer-events: none; z-index: 2;
+           background: rgba(255,255,255,.8); padding: 0 3px; border-radius: 3px; }
+
+  #bar { overflow: visible !important; z-index: 25; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 4px 8px; }
+  #bar h1 { font-size: 14px; margin: 0 6px 0 0; font-weight: 600; }
+  #bar label { color: var(--muted); }
+  #bar select, #bar button { font: inherit; padding: 2px 6px; }
+  #bar .sep { width: 1px; height: 18px; background: var(--line); }
+  #status { margin-left: auto; color: var(--muted); }
+  .menu { position: relative; }
+  .menu .pop { display: none; position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; background: #fff; border: 1px solid #ccc;
+               border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.15); padding: 8px 12px; min-width: 190px;
+               flex-direction: column; gap: 7px; white-space: nowrap; }
+  .menu.open .pop { display: flex; }
+  .menu.open .menuBtn { border-color: #d6336c; color: #d6336c; }
+  .menu .pop label { color: var(--ink); cursor: pointer; }
+  .menu .popHead { color: var(--muted); font-size: 11px; }
+  .menu .key { color: #999; font-size: 11px; margin-left: 4px; }
+  #lockBadge { background: #f76707; color: #fff; font-weight: 700; padding: 3px 10px; border-radius: 999px; font-size: 13px;
+               box-shadow: 0 0 0 3px rgba(247,103,7,.25); }
+  .lockedPanel { border: 3px solid #f76707 !important; box-shadow: 0 0 0 3px rgba(247,103,7,.2); }
+  .strip.hidden, .resizer.hidden, #axisPanel.hidden, .tpanel.hidden, .vresizer.hidden { display: none !important; }
+  #axisPanel { flex: 0 0 22px; margin-top: 4px; }
+  #sliderBar { flex: 0 0 22px; margin-top: 6px; display: flex; gap: 4px; align-items: stretch; }
+  #sliderBar button { flex: 0 0 26px; padding: 0; font-size: 11px; border: 1px solid #bbb; border-radius: 4px; background: #fff; color: #444; cursor: pointer; }
+  #sliderBar button:hover { border-color: #d6336c; color: #d6336c; }
+  #slTrack { flex: 1 1 auto; position: relative; background: #e6e6e9; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; }
+  #slThumb { position: absolute; top: 1px; bottom: 1px; min-width: 14px; background: #a9a9b0; border-radius: 3px; cursor: grab; }
+  #slThumb:hover, #slThumb.drag { background: #d6336c; }
+  #slThumb.drag { cursor: grabbing; }
+
+  #top { display: flex; flex-direction: row; height: 42vh; min-height: 160px; }
+  .tpanel { flex: 1 1 0; min-width: 0; }
+  .vresizer { flex: 0 0 6px; cursor: col-resize; position: relative; }
+  .vresizer::after { content: ""; position: absolute; top: 50%; left: 2px; height: 40px; width: 2px; margin-top: -20px; border-radius: 1px; background: var(--grip); }
+  .vresizer:hover::after, .vresizer.drag::after { background: #d6336c; }
+  /* the <video> is only the frame source; #vidCv paints it (plus overlays). Kept rendered but invisible so it keeps decoding. */
+  #videoPanel video { position: absolute; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+  #vidCv { background: transparent; }
+  #videoPanel { background: #fff; }   /* white around the frame, like ref window + zoom 2d (Brian) */
+  .hchk { pointer-events: auto; font-size: 11px; font-weight: 600; color: #222; background: rgba(255,255,255,.95); border: none;
+          border-radius: 4px; padding: 0 5px 0 2px; display: inline-flex; align-items: center; gap: 2px; cursor: pointer; user-select: none; }
+  .hchk input { margin: 0; cursor: pointer; }
+  #novideo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #aaa; background: #222;
+             text-align: center; padding: 20px; line-height: 1.5; }
+  #info #marksBtn { margin-top: 0.8em; font: 600 1em -apple-system, sans-serif; padding: 2px 8px;
+                    border: 1px solid var(--ctl2); border-radius: 4px; background: #e7f1fb; color: #1864ab; cursor: pointer; }
+  #info #marksBtn:hover { border-color: #d6336c; color: #d6336c; }
+  #info { padding: 24px 8px 8px; font-size: 12px; font-variant-numeric: tabular-nums; line-height: 1.42; overflow-y: auto; }
+  #info .k { color: var(--muted); display: inline-block; width: 66px; }
+  #info div { white-space: nowrap; }
+  #info .big { font-size: 1.33em; font-weight: 700; white-space: normal; line-height: 1.3; }
+  #info table.view { border-collapse: collapse; margin-top: 0.6em; font-size: 0.96em; line-height: 1.35; }
+  #info table.view th { text-align: left; color: var(--muted); font-weight: 600; padding: 0 0 2px; border-bottom: 1px solid #e2e2e6; }
+  #info table.view td { padding: 0 3px 0 0; white-space: nowrap; }
+  #info table.view td.vv { padding-right: 10px; }
+  #info table.view td.vl { color: #555; }
+  #info table.view td.vk { color: #666; font: 600 0.88em ui-monospace, Menlo, monospace; }
+  #info .von { color: #2b8a3e; } #info .voff { color: #999; }
+  #info .sub { color: #888; margin-top: 8px; font-size: 12px; line-height: 1.5; }
+
+  #strips { display: flex; flex-direction: column; min-height: 0; }
+  .strip { flex: 1 1 0; min-height: 0; }
+  .strip.collapsed { flex: 0 0 26px !important; }
+  .strip.collapsed canvas { display: none; }
+  .resizer { flex: 0 0 6px; cursor: row-resize; position: relative; }
+  .resizer::after { content: ""; position: absolute; left: 50%; top: 2px; width: 40px; height: 2px; margin-left: -20px; border-radius: 1px; background: var(--grip); }
+  .resizer:hover::after, .resizer.drag::after { background: #d6336c; }
+  .head { position: absolute; top: 3px; left: 6px; z-index: 3; display: flex; align-items: center; gap: 4px; pointer-events: none; }
+  .info { pointer-events: auto; flex: 0 0 auto; width: 17px; height: 17px; border-radius: 50%; border: 1px solid var(--ctl2); background: #fff;
+          color: #444; font: italic 600 11px/15px Georgia, serif; text-align: center; cursor: help; }
+  .info:hover { border-color: #d6336c; color: #d6336c; }
+  .ptog { pointer-events: auto; flex: 0 0 auto; width: 17px; height: 17px; border-radius: 50%; border: 1px solid var(--ctl2); background: #fff;
+          color: #444; font: 600 10px/15px -apple-system, sans-serif; text-align: center; padding: 0; cursor: pointer; }
+  .ptog:hover { border-color: #7048e8; color: #7048e8; }
+  .ptog.on { background: #7048e8; border-color: #7048e8; color: #fff; }
+  .head .ctrls { display: none; align-items: center; gap: 4px; }
+  .head.ctrlsOpen .ctrls { display: flex; }
+  #retTag { position: fixed; z-index: 40; pointer-events: none; transform: translateX(-50%); white-space: nowrap;
+            background: #1d1d1f; color: #fff; font-size: 20px; font-weight: 600; padding: 5px 14px; border-radius: 7px;
+            box-shadow: 0 2px 6px rgba(0,0,0,.25); opacity: 0; transition: opacity .35s; }
+  #retTag.on { opacity: 0.92; transition: opacity .08s; }
+  #retTag::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -7px;
+                   border: 7px solid transparent; border-bottom: 0; border-top-color: #1d1d1f; }
+  #retTag .err { color: #ff8787; }
+  #cardGallery { position: fixed; display: none; flex-direction: column; z-index: 45; background: rgba(250,250,250,.98);
+                 border: 1px solid #bbb; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  #cardGallery .galBar { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px;
+                         border-bottom: 1px solid #ddd; font: 600 13px -apple-system, sans-serif; color: #333; }
+  #cardGallery .galClose { border: 1px solid #ccc; background: #fff; border-radius: 5px; cursor: pointer; font-size: 13px; }
+  #cardGallery .galGrid { overflow-y: auto; display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; align-content: flex-start; }
+  #cardGallery .galCard { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 8px 10px 6px; color: #262626; }
+  #cardGallery .galCard .mcHead { font: 12px/1.5 -apple-system, sans-serif; margin-bottom: 4px; }
+  #cardGallery .galCard canvas { display: block; }
+  #miniCard { position: fixed; display: none; z-index: 51; background: #fff; border: 1px solid #ccc; border-radius: 8px;
+              padding: 8px 10px 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); pointer-events: none; color: #262626; }
+  #miniCard .mcHead { font: 12px/1.5 -apple-system, sans-serif; margin-bottom: 4px; }
+  #miniCard canvas { display: block; }
+  #tip { white-space: pre-line; position: fixed; display: none; z-index: 50; max-width: 440px; background: #fff; color: #222; border: 1px solid #ccc;
+         border-radius: 6px; padding: 6px 9px; font-size: 12px; line-height: 1.45; box-shadow: 0 3px 10px rgba(0,0,0,.15); pointer-events: none; }
+  .dragHandle { pointer-events: auto; cursor: grab; user-select: none; }
+  .dragHandle:hover { outline: 2px solid rgba(214,51,108,.45); }
+  .moving { opacity: .45; }
+  #dropLine { position: fixed; display: none; z-index: 60; background: #d6336c; border-radius: 2px; pointer-events: none;
+              box-shadow: 0 0 6px rgba(214,51,108,.6); }
+  .head .label { position: static; font-size: 12px; font-weight: 600; color: #222; background: rgba(255,255,255,.95);
+                 padding: 1px 6px; border: 1px solid var(--ctl); border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .hctl { pointer-events: auto; font: 11px -apple-system, sans-serif; padding: 0 2px; height: 19px; border: 1px solid var(--ctl2); border-radius: 4px; background: #fff; }
+  .hctl.tagcount { border: none; background: rgba(255,255,255,.9); color: #7048e8; font-weight: 600; line-height: 19px; padding: 0 4px; }
+  .hctl.on { background: #7048e8; color: #fff; border-color: #7048e8; }
+  select.hctl.on { background: #fff3bf; color: #222; border-color: #e8a33d; font-weight: 600; }
+  .hctl:disabled { opacity: .45; cursor: default !important; }
+  .collapse { pointer-events: auto; flex: 0 0 auto; font: 600 14px/1 -apple-system, sans-serif; width: 22px; height: 19px; padding: 0;
+              border: 1px solid var(--ctl2); border-radius: 4px; background: #fff; color: #222; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .collapse:hover { border-color: #d6336c; color: #d6336c; }
+  canvas.fill { width: 100%; height: 100%; display: block; }
+  #strips canvas { cursor: crosshair; }
+  #overview { cursor: pointer; }
+
+  #marksCard { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 21; }
+  #marksCard .card { background: #fff; border-radius: 8px; padding: 14px 20px; width: min(860px, 94vw); max-height: 88vh; overflow-y: auto; line-height: 1.5; }
+  #marksSummary { margin: 8px 0 10px; }
+  #marksSummary .stat { display: inline-block; margin: 4px 18px 4px 0; }
+  #marksSummary .stat b { font-size: 20px; }
+  #marksSummary .note { color: #666; font-size: 12px; margin-top: 6px; }
+  #marksList table { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+  #marksList th { text-align: left; color: #666; font-weight: 600; border-bottom: 1px solid #ddd; padding: 3px 6px; position: sticky; top: 0; background: #fff; }
+  #marksList td { padding: 3px 6px; border-bottom: 1px solid #f0f0f0; }
+  #marksList tr.row { cursor: pointer; } #marksList tr.row:hover { background: #fff0f5; }
+  .hit { color: #2b8a3e; font-weight: 600; } .miss { color: #c92a2a; font-weight: 600; }
+  #help { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 20; }
+  #help .card { background: #fff; border-radius: 8px; padding: 16px 22px; max-width: 680px; line-height: 1.65; }
+  #help kbd { background: #eee; border: 1px solid #ccc; border-radius: 3px; padding: 0 5px; font-size: 12px; }
+  #help td:first-child { padding-right: 16px; white-space: nowrap; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg); z-index: 30; font-size: 15px; }
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<div id="cardGallery"><div class="galBar"><span class="galTitle"></span><button class="galClose" title="close (Esc)">✕</button></div><div class="galGrid"></div></div>
+<div id="miniCard"><div class="mcHead"></div><canvas></canvas></div>
+<div id="retTag"></div>
+<div id="loading">Loading session…</div>
+<div id="app">
+  <div id="bar" class="panel">
+    <h1 id="title">Session viewer</h1>
+    <button id="playBtn" title="Space">▶ Play</button>
+    <label>speed <select id="speedSel"></select></label>
+    <span id="lockBadge" style="display:none" title="the reticle window is frozen; ← → move the cursor inside it">🔒 LOCKED — L to unlock</span>
+    <span class="sep"></span>
+    <label>maps <select id="mapSel">
+      <option value="all">all laps</option>
+      <option value="cv">cross-validated</option>
+    </select></label>
+    <span class="sep"></span>
+    <div class="menu" id="panelsMenu"><button class="menuBtn">panels ▾</button>
+      <div class="pop">
+        <div class="popHead">top windows</div>
+        <label><input type="checkbox" data-show="info" checked> now</label>
+        <label><input type="checkbox" data-show="video" checked> behavior video</label>
+        <label><input type="checkbox" data-show="max" checked> ref window</label>
+        <label><input type="checkbox" data-show="zoom" checked> zoom window</label>
+        <label><input type="checkbox" data-show="dyn2d" checked> zoom 2d (maze ↔ wheel)</label>
+        <label><input type="checkbox" data-show="prob"> zoom 2d maze</label>
+        <label><input type="checkbox" data-show="wheel"> zoom 2d wheel</label>
+        <div class="popHead" style="margin-top:4px">bottom strips</div>
+        <label><input type="checkbox" data-show="raster" checked> raster</label>
+        <label><input type="checkbox" data-show="mua" checked> MUA</label>
+        <label><input type="checkbox" data-show="thmua"> theta MUA</label>
+        <label><input type="checkbox" data-show="lfp" checked> LFP</label>
+        <label><input type="checkbox" data-show="lin" checked> linear decode</label>
+        <label><input type="checkbox" data-show="speed" checked> speed</label>
+        <label><input type="checkbox" data-show="axis" checked> time axis</label>
+        <button id="resetLayoutBtn" title="restore default panel sizes, shown strips and collapsed windows">reset layout</button>
+      </div>
+    </div>
+    <div class="menu" id="settingsMenu"><button class="menuBtn">settings ▾</button>
+      <div class="pop">
+        <label>reticle <select id="winSel"></select> <span class="key">↑ ↓</span></label>
+        <label>step <select id="stepSel">
+          <option value="0.005">5 ms</option><option value="0.1">100 ms</option><option value="0.5">500 ms</option>
+        </select> <span class="key">1 2 3</span></label>
+        <label>range <select id="ctxSel"></select> <span class="key">Z X A</span></label>
+        <label>range colors <select id="cmapSel"></select> <span class="key">J</span></label>
+      </div>
+    </div>
+    <button id="helpBtn">? keys</button>
+    <span id="status"></span>
+  </div>
+
+  <div id="top">
+    <div id="info" class="panel tpanel" data-key="info" data-grow="250"><div class="head"><span class="label">now</span></div><div id="infoBody"></div><button id="marksBtn" style="display:none" title="replay marks: summary + list (G shows them, N next / B back)">replays</button></div>
+    <div class="vresizer"></div>
+    <div id="videoPanel" class="panel tpanel" data-key="video" data-grow="370"><div class="head"><span class="label">behavior video</span><button class="collapse tcollapse" title="collapse / expand">–</button></div><span class="vlabel">behavior video</span>
+      <video id="video" muted playsinline preload="metadata"></video>
+      <canvas id="vidCv" class="fill" style="display:none"></canvas>
+      <div id="novideo"><div>Video not encoded yet.<br>The panel will fill in once video.mp4 exists.</div></div>
+    </div>
+    <div class="vresizer"></div>
+    <div class="panel tpanel" data-key="max" data-grow="330"><div class="head"><span class="label" id="maxLabel">ref window</span><button class="collapse tcollapse" title="collapse / expand">–</button></div><span class="vlabel">ref window</span><canvas id="maxCv" class="fill"></canvas><div class="foot"><label class="hchk" title="draw the ref window on the behavior video instead of the binned maze"><input type="checkbox" id="refVidChk"> vid</label></div></div>
+    <div class="vresizer"></div>
+    <div class="panel tpanel" data-key="zoom" data-grow="170"><div class="head"><span class="label">zoom window</span></div><canvas id="zoomCv" class="fill"></canvas></div>
+    <div class="vresizer"></div>
+    <div class="panel tpanel" data-key="dyn2d" data-grow="330"><div class="head"><span class="label" id="dyn2dLabel">zoom 2d · maze · instant</span><span class="info" data-tip="Switches by itself: the 2D maze decode while the rat is on the maze, the wheel ring (wheel maps, time 0 at 12 o'clock, clockwise) while it is on the wheel, with the magenta box at the rat's true wheel time and a cyan ^ outside the ring (D) pointing at the decoded peak. The two views are also available as their own windows (panels: zoom 2d maze / zoom 2d wheel).">i</span></div><canvas id="dyn2dCv" class="fill"></canvas><div class="foot"><label class="hchk" title="draw the maze decode on the behavior video instead of the binned maze"><input type="checkbox" id="dynVidChk"> vid</label></div></div>
+    <div class="panel tpanel" data-key="prob" data-grow="330"><div class="head"><span class="label" id="twoDLabel">zoom 2d maze · instant</span></div><canvas id="twoDCv" class="fill"></canvas><div class="foot"><label class="hchk" title="draw the decode on the behavior video instead of the binned maze"><input type="checkbox" id="probVidChk"> vid</label></div></div>
+    <div class="panel tpanel" data-key="wheel" data-grow="300"><div class="head"><span class="label" id="wheelLabel">zoom 2d wheel · instant</span><span class="info" data-tip="The wheel maps as a ring of 80 blocks (125 ms bins over 10 s), time 0 at 12 o'clock, clockwise. Decoding = the linear decode restricted to the wheel positions and renormalized together (= decoding with the wheel maps only); Shift+W = three rings (wheel after L / C / R) sharing one probability. O = instant / range, Y = theta colors. H on: shown only while the rat is on the wheel. Magenta box = the rat's true wheel time (in the center when off the wheel); cyan ^ just outside the ring (D) points at the peak of the decoded wheel posterior ('mental' time).">i</span></div><canvas id="wheelCv" class="fill"></canvas></div>
+  </div>
+
+  <div class="resizer" id="topResizer" title="drag to resize"></div>
+  <div id="strips">
+    <div class="panel strip" data-key="raster" data-grow="2.2"><div class="head"><span class="label">raster</span><span class="info" data-tip="Spike raster: every unit, all spikes black. Menu: row order (default = unit 1 at the bottom; field peak; latency in reticle = S). Hover a row for unit info. ⌘-click / ⌘-drag tags rows, T tags the cells firing in the reticle, F (only tagged) shows just those. ⌥-drag moves a row; save keeps an order. K: hover shows the full cell card instead of the short text.">i</span><button class="ptog" data-strip="raster" title="show / hide this window's controls">p</button><span class="ctrls"><select id="rasterSort" class="hctl" title="row order"></select><select id="rasterRows" class="hctl" title="row height (scroll over the raster when rows don't all fit)"><option value="0">fit all rows</option><option value="2">2 px rows</option><option value="4">4 px rows</option><option value="8">8 px rows</option></select><button id="rasterSave" class="hctl" style="cursor:pointer" title="store the current row order; pick 'saved order' in the menu to go back to it">save</button><span id="rasterTagCount" class="hctl tagcount" title="⌘-click a row to tag it; ⌘-drag to tag several">0 tagged</span><button id="rasterOnly" class="hctl" style="cursor:pointer" title="show only the tagged rows">only tagged</button><select id="rasterFields" class="hctl" title="show only cells with a field (stable: peak ≥ 3 Hz, spatial info ≥ 0.5 bits/spike, lap-to-lap r ≥ 0.5, shuffle p ≤ 0.01, and persistence over 4 session blocks ≥ 0.5; unstable: same but persistence &lt; 0.5)"></select><button id="rasterCards" class="hctl" style="cursor:pointer" title="cards of all tagged cells (Shift+K)">cards</button><button id="rasterTagAll" class="hctl" style="cursor:pointer" title="tag all cells (those the field filter shows)">all</button><button id="rasterInvert" class="hctl" style="cursor:pointer" title="invert the tags (within the cells the field filter shows)">invert</button><button id="rasterClear" class="hctl" style="cursor:pointer" title="untag all rows">clear</button></span><button class="collapse" title="collapse / expand">–</button></div><canvas id="rasterCv" class="fill"></canvas></div>
+    <div class="resizer"></div>
+    <div class="panel strip" data-key="mua" data-grow="0.8"><div class="head"><span class="label">MUA</span><span class="info" data-tip="Multi-unit activity: total spikes across all units per 20 ms decode bin, stepped every 5 ms (same as the MATLAB browser).">i</span><button class="collapse" title="collapse / expand">–</button></div><canvas id="muaCv" class="fill"></canvas></div>
+    <div class="resizer"></div>
+        <div class="panel strip" data-key="thmua" data-grow="0.8"><div class="head"><span class="label">theta MUA</span><span class="info" data-tip="The MUA band-passed 6–10 Hz (3rd-order Butterworth, zero-phase) = the signal whose TROUGHS define the theta cycles (as na_browseDecode_v10). Computed in the page; identical to MATLAB filtfilt. Y shows the cycles (running only).">i</span><button class="collapse" title="collapse / expand">–</button></div><canvas id="thmuaCv" class="fill"></canvas></div>
+<div class="panel strip" data-key="lfp" data-grow="0.8"><div class="head"><span class="label">LFP</span><span class="info" data-tip="LFP, one channel, downsampled to 250 Hz. Fixed scale (±4 SD of the session).">i</span><button class="collapse" title="collapse / expand">–</button></div><canvas id="lfpCv" class="fill"></canvas></div>
+    <div class="resizer"></div>
+    <div class="panel strip" data-key="lin" data-grow="2.4"><div class="head"><span class="label" id="linLabel">linear decode</span><span class="info" id="linInfo" data-tip="">i</span><button class="ptog" data-strip="lin" title="show / hide this window's controls">p</button><span class="ctrls"><select id="decodeSubset" class="hctl" title="decode from a subset of cells: only the tagged cells, or all but the tagged cells (tag rows in the raster: ⌘-click, T). Fewer cells = fewer active cells per bin = more invalid bins."><option value="all">decode: all cells</option><option value="only">decode: only tagged</option><option value="without">decode: all but tagged</option></select><select id="validRule" class="hctl" title="which bins count as valid (shown): at least this many active cells and posterior peak ≥ 0.01. auto = 4 with all cells (v10 / paper), 1 (any spike) when decoding from a subset"><option value="auto">valid: auto</option><option value="4">valid: ≥ 4 cells</option><option value="3">valid: ≥ 3 cells</option><option value="2">valid: ≥ 2 cells</option><option value="1">valid: ≥ 1 cell</option></select></span><button class="collapse" title="collapse / expand">–</button></div><canvas id="linCv" class="fill"></canvas></div>
+    <div class="resizer"></div>
+    <div class="panel strip" data-key="speed" data-grow="0.5"><div class="head"><span class="label">speed</span><span class="info" data-tip="Running speed from tracking (50 Hz); scale = session 99th percentile.">i</span><button class="collapse" title="collapse / expand">–</button></div><canvas id="speedCv" class="fill"></canvas></div>
+  </div>
+
+  <div id="axisPanel" class="panel" data-key="axis"><canvas id="axisCv" class="fill"></canvas></div>
+  <div id="overview" class="panel"><span class="label">whole session · laps colored by arm (L / C / R), ✕ = error · box = range shown above · click or drag to jump</span>
+    <canvas id="ovCv" class="fill"></canvas></div>
+  <div id="sliderBar">
+    <button id="slL" title="back 10% of the range">◀</button>
+    <div id="slTrack" title="drag to move through the session; click to jump"><div id="slThumb"></div></div>
+    <button id="slR" title="forward 10% of the range">▶</button>
+  </div>
+</div>
+
+<div id="marksCard"><div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px">
+    <b style="font-size:15px">Replay marks</b><button id="marksClose">close</button></div>
+  <div id="marksSummary"></div>
+  <div id="marksList"></div>
+</div></div>
+<div id="help"><div class="card">
+  <b>Keys</b> (same as the MATLAB decode browser where they exist)
+  <table>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>move the reticle by the step size</td></tr>
+    <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>step size 5 ms / 100 ms / 500 ms</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd></td><td>move the reticle by its own width</td></tr>
+    <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>widen / narrow the reticle by 5 bins each side (<kbd>Shift</kbd>: 1 bin)</td></tr>
+    <tr><td><kbd>Z</kbd> <kbd>X</kbd> / <kbd>A</kbd></td><td>zoom the bottom range in / out (25%; 1 s to the whole session) / back to 150 s</td></tr>
+    <tr><td><kbd>L</kbd></td><td>lock the reticle window; ← → then move a cursor inside it (Shift: to the edge); L again unlocks</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>W</kbd></td><td>linear decode with 3 context wheel maps (wheel run after a Left / Center / Right lap) instead of 1 wheel map</td></tr>
+    <tr><td><kbd>O</kbd></td><td>zoom 2d: instant (center bin, default) / range (the whole reticle colored by time, also in the zoom window)</td></tr>
+    <tr><td><kbd>H</kbd></td><td>hide 2D decode while the rat is on the wheel (on by default)</td></tr>
+    <tr><td><kbd>J</kbd></td><td>cycle the range / theta colors: turbo / parula</td></tr>
+    <tr><td><kbd>C</kbd></td><td>per-map: each map segment decoded on its own and scaled 0–0.1 (as the MATLAB browser's I key)</td></tr>
+    <tr><td><kbd>R</kbd></td><td>true position: magenta box on the behavior video + squares in the zoom window + a thin path in zoom 2d (off at start)</td></tr>
+    <tr><td><kbd>D</kbd></td><td>cyan decoded-peak dot on the behavior video (off at start)</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>K</kbd></td><td>cards of all tagged cells (window over the top row; Esc closes)</td></tr>
+    <tr><td><kbd>Y</kbd></td><td>theta cycles on / off (MUA troughs, running only): bands on the strips, decodes colored by theta</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>Y</kbd></td><td>theta coloring: phase ramp (0→1 in each cycle) / alternating cycles (orange, blue)</td></tr>
+    <tr><td><kbd>K</kbd></td><td>raster hover: full cell card / compact text (top line + stable fields)</td></tr>
+    <tr><td><kbd>S</kbd></td><td>sort the raster by when each cell's firing peaks inside the reticle (earliest at the bottom)</td></tr>
+    <tr><td><kbd>T</kbd></td><td>tag the cells firing inside the reticle (replaces the tags); with a field filter on, only cells it shows</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>T</kbd></td><td>add the cells firing inside the reticle to the tags (e.g. collect several replays)</td></tr>
+    <tr><td><kbd>F</kbd></td><td>show only the tagged rows in the raster (toggle)</td></tr>
+    <tr><td><kbd>⌘</kbd>-click / <kbd>⌥</kbd>-drag</td><td>raster: tag a row (⌘-drag: several) / move a row</td></tr>
+    <tr><td><kbd>G</kbd></td><td>show / hide the replay marks (bands on the strips, ticks on the overview)</td></tr>
+    <tr><td><kbd>N</kbd> / <kbd>B</kbd></td><td>next / back to the previous replay mark: the reticle locks exactly onto its bins (Space plays it through)</td></tr>
+    <tr><td><kbd>Space</kbd> · <kbd>[</kbd> <kbd>]</kbd></td><td>play / pause (when LOCKED: plays the locked window from its start) · slower / faster</td></tr>
+    <tr><td><kbd>,</kbd> <kbd>.</kbd></td><td>previous / next lap start</td></tr>
+    <tr><td><kbd>?</kbd> / <kbd>Esc</kbd></td><td>show / hide this</td></tr>
+  </table>
+  <p style="color:#666;margin:8px 0 0">Drag a window by its <b>title tag</b> to move it within its row (top windows among themselves, bottom strips among themselves). Probability window: tick <b>on video</b> to draw the decode on the behavior video (warped with the MATLAB calibration).
+  Drag the gray handles to resize the strips, the top row, and the panels within the top row; – / + collapses a strip.
+  The layout is remembered in this browser; "reset layout" restores it. Click or drag on any bottom strip to put the reticle there. Decoding runs live in the page
+  (Poisson Bayes, 20 ms window, 5 ms step) and matches the MATLAB decoder exactly, for both the linear and 2D maps.
+  As in the MATLAB browser, bins count only if ≥4 units are active and the linear peak is ≥0.01. The URL keeps your position.</p>
+</div></div>
+
+<script>window.DATA_ROOT = "data/"; window.BUILD = "20261203131142";</script>
+<script type="module" src="js/app.js?v=20261203131142"></script>
+</body>
+</html>
