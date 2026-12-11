@@ -1,0 +1,6 @@
+{
+  "_note": "Shank -> probe map for the local browser's probe decode menu (web_proto). Hemisphere groups are UNCERTAIN (Brian 2026-12-11: likely P1+P2 one hemisphere, P3+P4 the other; anterior / posterior order not confirmed). Lucky / Ned: neuralanalysis/probetravelingwave/projectmemory.md (4 HPC probes x 8 shanks; mPFC 33-48 not exported). TinyTim: from rec01.xml spike groups (shanks 1-16 = 8-ch groups on ch 0-127; 17-23 on ch 128-191; 24-30 on ch 192-255; sorted units on shanks 1-22).",
+  "Lucky":   { "probes": { "P1": [1, 8], "P2": [9, 16], "P3": [17, 24], "P4": [25, 32] }, "groups": { "hemisphere A? (P1+P2)": ["P1", "P2"], "hemisphere B? (P3+P4)": ["P3", "P4"] } },
+  "Ned":     { "probes": { "P1": [1, 8], "P2": [9, 16], "P3": [17, 24], "P4": [25, 32] }, "groups": { "hemisphere A? (P1+P2)": ["P1", "P2"], "hemisphere B? (P3+P4)": ["P3", "P4"] } },
+  "TinyTim": { "probes": { "P1": [1, 8], "P2": [9, 16], "P3": [17, 23], "P4": [24, 30] }, "groups": { "hemisphere A? (P1+P2)": ["P1", "P2"], "hemisphere B? (P3+P4)": ["P3", "P4"] } }
+}

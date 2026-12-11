@@ -1,0 +1,3084 @@
+{
+  "session": "TinyTim 12_07",
+  "source": "/Users/lustigb10/Dropbox/claudecodesandbox/neuralanalysis/trajectorydetector/marks/marks_TinyTim_12_07_sorted.mat",
+  "decoder": "sorted units (td_decodeSessionSorted cache: all-lap maps, reward periods)",
+  "scoring": "td_scoreWindow on 4 map variants, blind; strict |r|>=0.8 & numstep>=8 (tiers relax only if none)",
+  "mapVariants": [
+    "6-arm, 1 wheel",
+    "6-arm, 3 context wheels",
+    "3-arm bidir, 1 wheel",
+    "3-arm bidir, 3 context wheels"
+  ],
+  "exported": "2026-11-30 15:07",
+  "centerSummary": {
+    "solid": [
+      15,
+      17
+    ],
+    "all": [
+      15,
+      17
+    ],
+    "lapVoteSolid": [
+      14,
+      16
+    ],
+    "paper": [
+      11,
+      15
+    ]
+  },
+  "marks": [
+    {
+      "id": 1,
+      "startSec": 21.46505,
+      "endSec": 21.66505,
+      "lap": 1,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:37:12",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm outbound  via R-out (forward), Right   4/4 maps   r +0.98..+0.99   n 10..14   purity 0.96..1.00",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.98095155138275669,
+          0.98095140662676938,
+          0.99032082291720736,
+          0.99032039851745057
+        ],
+        "numstep": [
+          14,
+          14,
+          10,
+          10
+        ],
+        "purity": [
+          1,
+          1,
+          0.95833333333333337,
+          0.95833333333333337
+        ],
+        "via": [
+          "R-out (forward)",
+          "Right"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-out r=+0.98 n=14 forward purity 1.00 (120 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-out r=+0.98 n=14 forward purity 1.00 (120 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Right r=+0.99 n=10  purity 0.96 (120 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Right r=+0.99 n=10  purity 0.96 (120 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 2,
+      "startSec": 117.92505,
+      "endSec": 118.27505,
+      "lap": 4,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:37:36",
+      "nBins": 71,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.88..+0.94   n 34..36   purity 0.96..1.00",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.87679459156291406,
+          0.88262208825620436,
+          0.93452693664056752,
+          0.9398041585824487
+        ],
+        "numstep": [
+          34,
+          34,
+          36,
+          36
+        ],
+        "purity": [
+          1,
+          0.98305084745762716,
+          0.98245614035087714,
+          0.96491228070175439
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.88 n=34 forward purity 1.00 (295 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.88 n=34 forward purity 0.98 (295 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.93 n=36  purity 0.98 (285 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.94 n=36  purity 0.96 (285 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Left",
+        "prevEdgeArm": "Right",
+        "hit": true
+      }
+    },
+    {
+      "id": 3,
+      "startSec": 179.05005,
+      "endSec": 179.18005,
+      "lap": 6,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:38:10",
+      "nBins": 27,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm outbound  via R-out (forward), Right   4/4 maps   r +0.90..+0.98   n 11..13   purity 0.83..1.00",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.97761600767584167,
+          0.97745835172135442,
+          0.92183466952813253,
+          0.90058715071262563
+        ],
+        "numstep": [
+          13,
+          13,
+          12,
+          11
+        ],
+        "purity": [
+          1,
+          1,
+          0.94444444444444442,
+          0.83333333333333337
+        ],
+        "via": [
+          "R-out (forward)",
+          "Right"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-out r=+0.98 n=13 forward purity 1.00 (85 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-out r=+0.98 n=13 forward purity 1.00 (85 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Right r=+0.92 n=12  purity 0.94 (90 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Right r=+0.90 n=11  purity 0.83 (90 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Right",
+        "nextArm": "Right",
+        "prevEdgeArm": "Left",
+        "hit": true
+      }
+    },
+    {
+      "id": 4,
+      "startSec": 260.86005,
+      "endSec": 260.96005,
+      "lap": 8,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:38:38",
+      "nBins": 21,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.93..+0.96   n 9   purity 0.71..0.75",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.96185997078163121,
+          0.96188422935238094,
+          0.93190369125127026,
+          0.93414564283261514
+        ],
+        "numstep": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "purity": [
+          0.70588235294117652,
+          0.70588235294117652,
+          0.75,
+          0.75
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.96 n=9 forward purity 0.71 (85 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.96 n=9 forward purity 0.71 (85 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.93 n=9  purity 0.75 (80 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.93 n=9  purity 0.75 (80 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Left",
+        "prevEdgeArm": "Right",
+        "hit": true
+      }
+    },
+    {
+      "id": 5,
+      "startSec": 377.88505,
+      "endSec": 377.98505,
+      "lap": 12,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:39:42",
+      "nBins": 21,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.88..+0.96   n 15   purity 1.00",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.87962721339062555,
+          0.87961346848712829,
+          0.96243332666052084,
+          0.96239889058420514
+        ],
+        "numstep": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "purity": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.88 n=15 forward purity 1.00 (105 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.88 n=15 forward purity 1.00 (105 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.96 n=15  purity 1.00 (95 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.96 n=15  purity 1.00 (95 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Left",
+        "prevEdgeArm": "Right",
+        "hit": true
+      }
+    },
+    {
+      "id": 6,
+      "startSec": 490.03505,
+      "endSec": 490.23505,
+      "lap": 15,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:40:19",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.97..+0.98   n 18..21   purity 0.94..1.00",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.98250261381147364,
+          0.98249858471586027,
+          0.97493796009728328,
+          0.97588266121468081
+        ],
+        "numstep": [
+          18,
+          18,
+          21,
+          21
+        ],
+        "purity": [
+          1,
+          1,
+          0.97222222222222221,
+          0.94444444444444442
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.98 n=18 forward purity 1.00 (170 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.98 n=18 forward purity 1.00 (170 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.97 n=21  purity 0.97 (180 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.98 n=21  purity 0.94 (180 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 7,
+      "startSec": 575.91505,
+      "endSec": 576.11505,
+      "lap": 18,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:40:47",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm outbound  via R-out (forward), Right   4/4 maps   r +0.97..+0.98   n 19..22   purity 0.94..1.00",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.97195674876537652,
+          0.969996500641439,
+          0.97035351872206754,
+          0.97611007425479346
+        ],
+        "numstep": [
+          19,
+          19,
+          22,
+          21
+        ],
+        "purity": [
+          1,
+          1,
+          1,
+          0.94117647058823528
+        ],
+        "via": [
+          "R-out (forward)",
+          "Right"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-out r=+0.97 n=19 forward purity 1.00 (155 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-out r=+0.97 n=19 forward purity 1.00 (155 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Right r=+0.97 n=22  purity 1.00 (170 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Right r=+0.98 n=21  purity 0.94 (170 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Right",
+        "nextArm": "Right",
+        "prevEdgeArm": "Left",
+        "hit": true
+      }
+    },
+    {
+      "id": 8,
+      "startSec": 606.82005,
+      "endSec": 607.02005,
+      "lap": 19,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:41:03",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   wheel outbound  via Wheel, Whl-aftR   4/4 maps   r +0.83..+0.93   n 19..23   purity 0.95..1.00",
+        "arm": 0,
+        "armName": "Wheel",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.93348229127797322,
+          0.832296161053003,
+          0.927524501352751,
+          0.83237642977392179
+        ],
+        "numstep": [
+          23,
+          19,
+          22,
+          19
+        ],
+        "purity": [
+          0.975609756097561,
+          0.975609756097561,
+          0.95121951219512191,
+          1
+        ],
+        "via": [
+          "Wheel",
+          "Whl-aftR"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "Wheel r=+0.93 n=23  purity 0.98 (205 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "Whl-aftR r=+0.83 n=19  purity 0.98 (205 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Wheel r=+0.93 n=22  purity 0.95 (205 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Whl-aftR r=+0.83 n=19  purity 1.00 (205 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 9,
+      "startSec": 607.65005,
+      "endSec": 607.90005,
+      "lap": 19,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:41:24",
+      "nBins": 51,
+      "score": {
+        "cls": "WEAK",
+        "tier": "strict",
+        "verdict": "WEAK (purity 0.63)   C arm outbound  via C-out (forward), Center   4/4 maps   r +0.95..+0.97   n 12..18   purity 0.58..0.71",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.97158406688420063,
+          0.97129928756547079,
+          0.950249342175303,
+          0.95579056391743544
+        ],
+        "numstep": [
+          18,
+          18,
+          12,
+          12
+        ],
+        "purity": [
+          0.71111111111111114,
+          0.66666666666666663,
+          0.6,
+          0.575
+        ],
+        "via": [
+          "C-out (forward)",
+          "Center"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.97 n=18 forward purity 0.71 (230 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.97 n=18 forward purity 0.67 (230 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Center r=+0.95 n=12  purity 0.60 (205 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Center r=+0.96 n=12  purity 0.57 (205 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 10,
+      "startSec": 632.65005,
+      "endSec": 632.79005,
+      "lap": 20,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:41:32",
+      "nBins": 29,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.93..+0.96   n 13..14   purity 1.00",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.95605616848017172,
+          0.95605645288975749,
+          0.92505753184840844,
+          0.92502439838988781
+        ],
+        "numstep": [
+          13,
+          13,
+          14,
+          14
+        ],
+        "purity": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.96 n=13 forward purity 1.00 (125 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.96 n=13 forward purity 1.00 (125 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.93 n=14  purity 1.00 (130 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.93 n=14  purity 1.00 (130 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Left",
+        "prevEdgeArm": "Right",
+        "hit": true
+      }
+    },
+    {
+      "id": 11,
+      "startSec": 744.06505,
+      "endSec": 744.26505,
+      "lap": 23,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:43:01",
+      "nBins": 41,
+      "score": {
+        "cls": "WEAK",
+        "tier": "strict",
+        "verdict": "WEAK (purity 0.67)   C arm outbound  via C-out (forward), Center   4/4 maps   r +0.96..+0.98   n 13..15   purity 0.57..0.79",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.9558980089277398,
+          0.96632049749639359,
+          0.97799713736250315,
+          0.97837400979603262
+        ],
+        "numstep": [
+          15,
+          14,
+          13,
+          13
+        ],
+        "purity": [
+          0.7931034482758621,
+          0.75862068965517238,
+          0.5714285714285714,
+          0.5714285714285714
+        ],
+        "via": [
+          "C-out (forward)",
+          "Center"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.96 n=15 forward purity 0.79 (185 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.97 n=14 forward purity 0.76 (185 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Center r=+0.98 n=13  purity 0.57 (180 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Center r=+0.98 n=13  purity 0.57 (180 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 12,
+      "startSec": 785.20005,
+      "endSec": 785.45005,
+      "lap": 24,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:43:09",
+      "nBins": 51,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.93..+0.97   n 26..27   purity 1.00",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.92856257485602467,
+          0.93153597649847553,
+          0.97237704487502385,
+          0.97246717234216373
+        ],
+        "numstep": [
+          26,
+          26,
+          27,
+          27
+        ],
+        "purity": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.93 n=26 forward purity 1.00 (200 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.93 n=26 forward purity 1.00 (200 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.97 n=27  purity 1.00 (205 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.97 n=27  purity 1.00 (205 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Left",
+        "prevEdgeArm": "Right",
+        "hit": true
+      }
+    },
+    {
+      "id": 13,
+      "startSec": 792.38505,
+      "endSec": 792.63505,
+      "lap": 24,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:43:21",
+      "nBins": 51,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.91..+0.98   n 14..15   purity 0.97..1.00",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.9139108057449965,
+          0.98346928823967827,
+          0.94165711898916749,
+          0.94363810261721
+        ],
+        "numstep": [
+          15,
+          14,
+          14,
+          14
+        ],
+        "purity": [
+          0.96875,
+          1,
+          1,
+          1
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.91 n=15 forward purity 0.97 (170 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.98 n=14 forward purity 1.00 (155 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.94 n=14  purity 1.00 (140 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.94 n=14  purity 1.00 (140 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Left",
+        "prevEdgeArm": "Right",
+        "hit": true
+      }
+    },
+    {
+      "id": 14,
+      "startSec": 815.27005,
+      "endSec": 815.47005,
+      "lap": 25,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:43:41",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   C arm outbound  via C-out (forward), Center   4/4 maps   r +0.98..+0.99   n 20..22   purity 0.93..0.94",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.98618423730280624,
+          0.98618034454671266,
+          0.98123664203733041,
+          0.98125669212526423
+        ],
+        "numstep": [
+          22,
+          22,
+          20,
+          20
+        ],
+        "purity": [
+          0.93103448275862066,
+          0.93103448275862066,
+          0.93548387096774188,
+          0.93548387096774188
+        ],
+        "via": [
+          "C-out (forward)",
+          "Center"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.99 n=22 forward purity 0.93 (145 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.99 n=22 forward purity 0.93 (145 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Center r=+0.98 n=20  purity 0.94 (155 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Center r=+0.98 n=20  purity 0.94 (155 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 15,
+      "startSec": 930.48005,
+      "endSec": 930.68005,
+      "lap": 28,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:44:05",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   C arm outbound  via C-out (forward), Center   4/4 maps   r +0.91..+0.95   n 14..19   purity 0.69..0.76",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.95158452288465978,
+          0.9516022063266516,
+          0.91083455474324748,
+          0.91118676420570832
+        ],
+        "numstep": [
+          19,
+          19,
+          14,
+          14
+        ],
+        "purity": [
+          0.75609756097560976,
+          0.73170731707317072,
+          0.69444444444444442,
+          0.69444444444444442
+        ],
+        "via": [
+          "C-out (forward)",
+          "Center"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.95 n=19 forward purity 0.76 (205 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.95 n=19 forward purity 0.73 (205 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Center r=+0.91 n=14  purity 0.69 (180 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Center r=+0.91 n=14  purity 0.69 (180 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 16,
+      "startSec": 1008.42505,
+      "endSec": 1008.55505,
+      "lap": 31,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:44:38",
+      "nBins": 27,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   C arm outbound  via C-out (forward), Center   4/4 maps   r +0.91..+0.92   n 11..16   purity 0.90..1.00",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.91879896233336433,
+          0.91880451182041445,
+          0.9091972600485092,
+          0.9097994044121287
+        ],
+        "numstep": [
+          16,
+          16,
+          11,
+          11
+        ],
+        "purity": [
+          0.96,
+          1,
+          0.90476190476190477,
+          0.90476190476190477
+        ],
+        "via": [
+          "C-out (forward)",
+          "Center"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.92 n=16 forward purity 0.96 (125 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.92 n=16 forward purity 1.00 (125 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Center r=+0.91 n=11  purity 0.90 (105 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Center r=+0.91 n=11  purity 0.90 (105 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 17,
+      "startSec": 1065.79505,
+      "endSec": 1065.92505,
+      "lap": 32,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:45:07",
+      "nBins": 27,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.97..+0.98   n 15..19   purity 0.81..0.88",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.97411986452100341,
+          0.974202984513396,
+          0.97831590523772027,
+          0.9788309960089534
+        ],
+        "numstep": [
+          19,
+          19,
+          15,
+          15
+        ],
+        "purity": [
+          0.80769230769230771,
+          0.80769230769230771,
+          0.88,
+          0.88
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.97 n=19 forward purity 0.81 (130 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.97 n=19 forward purity 0.81 (130 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.98 n=15  purity 0.88 (125 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.98 n=15  purity 0.88 (125 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Left",
+        "prevEdgeArm": "Right",
+        "hit": true
+      }
+    },
+    {
+      "id": 18,
+      "startSec": 1179.70505,
+      "endSec": 1179.80505,
+      "lap": 35,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:45:41",
+      "nBins": 21,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm inbound  via Right   2/4 maps   r -0.95..-0.95   n 12   purity 0.94",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "inbound",
+        "nMaps": 2,
+        "corval": [
+          -0.94762997314004549,
+          -0.948270500389601
+        ],
+        "numstep": [
+          12,
+          12
+        ],
+        "purity": [
+          0.94444444444444442,
+          0.94444444444444442
+        ],
+        "via": [
+          "Right"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "no replay"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "no replay"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Right r=-0.95 n=12  purity 0.94 (90 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Right r=-0.95 n=12  purity 0.94 (90 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 19,
+      "startSec": 1179.84005,
+      "endSec": 1179.98005,
+      "lap": 35,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:45:48",
+      "nBins": 29,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   wheel outbound  via Wheel, Whl-aftR   3/4 maps   r +0.83..+0.91   n 20   purity 0.93..1.00",
+        "arm": 0,
+        "armName": "Wheel",
+        "direction": "outbound",
+        "nMaps": 3,
+        "corval": [
+          0.91029550680896631,
+          0.82522268629861273,
+          0.91060541795932559
+        ],
+        "numstep": [
+          20,
+          20,
+          20
+        ],
+        "purity": [
+          0.93103448275862066,
+          1,
+          0.93103448275862066
+        ],
+        "via": [
+          "Wheel",
+          "Whl-aftR"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "Wheel r=+0.91 n=20  purity 0.93 (145 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "Whl-aftR r=+0.83 n=20  purity 1.00 (135 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Wheel r=+0.91 n=20  purity 0.93 (145 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "no replay"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 20,
+      "startSec": 1280.29505,
+      "endSec": 1280.54505,
+      "lap": 38,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:46:23",
+      "nBins": 51,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm outbound  via R-out (forward), Right   3/4 maps   r +0.88..+0.95   n 20..21   purity 0.81..0.88",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "outbound",
+        "nMaps": 3,
+        "corval": [
+          0.95496534632860763,
+          0.95489380205829844,
+          0.88493604108089552
+        ],
+        "numstep": [
+          21,
+          21,
+          20
+        ],
+        "purity": [
+          0.88372093023255816,
+          0.88372093023255816,
+          0.8125
+        ],
+        "via": [
+          "R-out (forward)",
+          "Right"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-out r=+0.95 n=21 forward purity 0.88 (220 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-out r=+0.95 n=21 forward purity 0.88 (220 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Right r=+0.88 n=20  purity 0.81 (245 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "no replay"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Right",
+        "nextArm": "Right",
+        "prevEdgeArm": "Left",
+        "hit": true
+      }
+    },
+    {
+      "id": 21,
+      "startSec": 1335.62005,
+      "endSec": 1335.76005,
+      "lap": 40,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:46:35",
+      "nBins": 29,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.82..+0.88   n 12..16   purity 0.78..0.85",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.82144941904636615,
+          0.825547380324983,
+          0.88050958780642108,
+          0.88426818480685465
+        ],
+        "numstep": [
+          16,
+          16,
+          12,
+          12
+        ],
+        "purity": [
+          0.85185185185185186,
+          0.85185185185185186,
+          0.81481481481481477,
+          0.77777777777777779
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.82 n=16 forward purity 0.85 (135 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.83 n=16 forward purity 0.85 (135 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.88 n=12  purity 0.81 (135 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.88 n=12  purity 0.78 (135 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Left",
+        "prevEdgeArm": "Right",
+        "hit": true
+      }
+    },
+    {
+      "id": 22,
+      "startSec": 1449.69005,
+      "endSec": 1449.89005,
+      "lap": 42,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:47:08",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward)   2/4 maps   r +0.96..+0.96   n 23   purity 0.97",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 2,
+        "corval": [
+          0.959890840186526,
+          0.95975234264094855
+        ],
+        "numstep": [
+          23,
+          23
+        ],
+        "purity": [
+          0.97222222222222221,
+          0.97222222222222221
+        ],
+        "via": [
+          "L-out (forward)"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.96 n=23 forward purity 0.97 (180 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.96 n=23 forward purity 0.97 (180 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "no replay"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "no replay"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Right",
+        "prevEdgeArm": "Left",
+        "hit": false
+      }
+    },
+    {
+      "id": 23,
+      "startSec": 1472.78005,
+      "endSec": 1472.92005,
+      "lap": 43,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:47:17",
+      "nBins": 29,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   C arm outbound  via C-out (forward), Center   4/4 maps   r +0.95..+0.98   n 10..12   purity 0.68..0.86",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.95147306634978757,
+          0.95038709100997854,
+          0.97695961830830724,
+          0.97670668561234875
+        ],
+        "numstep": [
+          12,
+          12,
+          10,
+          10
+        ],
+        "purity": [
+          0.8571428571428571,
+          0.8571428571428571,
+          0.68421052631578949,
+          0.68421052631578949
+        ],
+        "via": [
+          "C-out (forward)",
+          "Center"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.95 n=12 forward purity 0.86 (105 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.95 n=12 forward purity 0.86 (105 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Center r=+0.98 n=10  purity 0.68 (95 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Center r=+0.98 n=10  purity 0.68 (95 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 24,
+      "startSec": 1478.05005,
+      "endSec": 1478.25005,
+      "lap": 43,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:47:29",
+      "nBins": 41,
+      "score": {
+        "cls": "WEAK",
+        "tier": "strict",
+        "verdict": "WEAK (2/4 maps)   C arm outbound  via C-out (forward)   2/4 maps   r +0.89..+0.89   n 14   purity 1.00",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 2,
+        "corval": [
+          0.888294519983429,
+          0.88839037499132312
+        ],
+        "numstep": [
+          14,
+          14
+        ],
+        "purity": [
+          1,
+          1
+        ],
+        "via": [
+          "C-out (forward)"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.89 n=14 forward purity 1.00 (155 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.89 n=14 forward purity 1.00 (155 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "no replay"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "no replay"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 25,
+      "startSec": 1566.66005,
+      "endSec": 1566.80005,
+      "lap": 45,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:47:55",
+      "nBins": 29,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   C arm outbound  via C-out (forward), Center   4/4 maps   r +0.91..+0.98   n 14..19   purity 0.83..0.96",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.979582884092871,
+          0.97775013683552736,
+          0.91412570707124541,
+          0.94470707588542757
+        ],
+        "numstep": [
+          19,
+          18,
+          15,
+          14
+        ],
+        "purity": [
+          0.96,
+          0.95833333333333337,
+          0.86956521739130432,
+          0.82608695652173914
+        ],
+        "via": [
+          "C-out (forward)",
+          "Center"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.98 n=19 forward purity 0.96 (125 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.98 n=18 forward purity 0.96 (120 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Center r=+0.91 n=15  purity 0.87 (115 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Center r=+0.94 n=14  purity 0.83 (115 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 26,
+      "startSec": 1719.94005,
+      "endSec": 1720.19005,
+      "lap": 49,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:48:27",
+      "nBins": 51,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm outbound  via R-out (forward), Right   4/4 maps   r +0.92..+0.96   n 22   purity 0.91..0.97",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.92125862087217736,
+          0.92373493042151988,
+          0.959024205611117,
+          0.95928049640512092
+        ],
+        "numstep": [
+          22,
+          22,
+          22,
+          22
+        ],
+        "purity": [
+          0.90697674418604646,
+          0.90697674418604646,
+          0.97222222222222221,
+          0.97222222222222221
+        ],
+        "via": [
+          "R-out (forward)",
+          "Right"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-out r=+0.92 n=22 forward purity 0.91 (215 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-out r=+0.92 n=22 forward purity 0.91 (215 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Right r=+0.96 n=22  purity 0.97 (180 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Right r=+0.96 n=22  purity 0.97 (180 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 27,
+      "startSec": 1802.66505,
+      "endSec": 1802.91505,
+      "lap": 51,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:48:50",
+      "nBins": 51,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.95..+0.97   n 21..25   purity 0.98..1.00",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.94884349642707844,
+          0.9489320552933348,
+          0.96664017891737608,
+          0.96697991827484209
+        ],
+        "numstep": [
+          21,
+          21,
+          25,
+          24
+        ],
+        "purity": [
+          0.975609756097561,
+          0.975609756097561,
+          1,
+          0.97777777777777775
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.95 n=21 forward purity 0.98 (205 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.95 n=21 forward purity 0.98 (205 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.97 n=25  purity 1.00 (230 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.97 n=24  purity 0.98 (230 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 28,
+      "startSec": 1803.78005,
+      "endSec": 1803.98005,
+      "lap": 51,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:48:57",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm inbound  via R-in (forward), Right   4/4 maps   r -0.94..-0.87   n 12..16   purity 0.90..0.94",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "inbound",
+        "nMaps": 4,
+        "corval": [
+          -0.91970510444528775,
+          -0.94399520361793354,
+          -0.865506774193613,
+          -0.89706068272875483
+        ],
+        "numstep": [
+          16,
+          12,
+          15,
+          14
+        ],
+        "purity": [
+          0.93939393939393945,
+          0.9285714285714286,
+          0.9375,
+          0.9
+        ],
+        "via": [
+          "R-in (forward)",
+          "Right"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-in r=-0.92 n=16 forward purity 0.94 (165 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-in r=-0.94 n=12 forward purity 0.93 (140 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Right r=-0.87 n=15  purity 0.94 (160 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Right r=-0.90 n=14  purity 0.90 (150 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 29,
+      "startSec": 1887.32505,
+      "endSec": 1887.47505,
+      "lap": 54,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:49:31",
+      "nBins": 31,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm inbound  via R-out (reverse), Right   4/4 maps   r -0.92..-0.90   n 17..20   purity 0.87..0.93",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "inbound",
+        "nMaps": 4,
+        "corval": [
+          -0.92059073562376059,
+          -0.92059359924370021,
+          -0.90222447924326465,
+          -0.90759422645133614
+        ],
+        "numstep": [
+          17,
+          17,
+          20,
+          18
+        ],
+        "purity": [
+          0.9285714285714286,
+          0.9285714285714286,
+          0.87096774193548387,
+          0.8928571428571429
+        ],
+        "via": [
+          "R-out (reverse)",
+          "Right"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-out r=-0.92 n=17 reverse purity 0.93 (140 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-out r=-0.92 n=17 reverse purity 0.93 (140 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Right r=-0.90 n=20  purity 0.87 (155 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Right r=-0.91 n=18  purity 0.89 (140 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 30,
+      "startSec": 2078.89005,
+      "endSec": 2079.02005,
+      "lap": 59,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:50:06",
+      "nBins": 27,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   C arm outbound  via C-out (forward), Center   4/4 maps   r +0.83..+0.92   n 9..12   purity 0.72..0.78",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.91772456831901372,
+          0.88811137521850025,
+          0.87891303336343141,
+          0.83458261154097624
+        ],
+        "numstep": [
+          12,
+          11,
+          10,
+          9
+        ],
+        "purity": [
+          0.77777777777777779,
+          0.72222222222222221,
+          0.77777777777777779,
+          0.72222222222222221
+        ],
+        "via": [
+          "C-out (forward)",
+          "Center"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.92 n=12 forward purity 0.78 (90 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.89 n=11 forward purity 0.72 (90 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Center r=+0.88 n=10  purity 0.78 (90 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Center r=+0.83 n=9  purity 0.72 (90 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 31,
+      "startSec": 2135.45005,
+      "endSec": 2135.65005,
+      "lap": 61,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:50:29",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward)   2/4 maps   r +0.91..+0.92   n 13   purity 0.83",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 2,
+        "corval": [
+          0.91097795630332845,
+          0.91823135954816459
+        ],
+        "numstep": [
+          13,
+          13
+        ],
+        "purity": [
+          0.83333333333333337,
+          0.83333333333333337
+        ],
+        "via": [
+          "L-out (forward)"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.91 n=13 forward purity 0.83 (150 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.92 n=13 forward purity 0.83 (150 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "no replay"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "no replay"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 32,
+      "startSec": 2205.60505,
+      "endSec": 2205.71505,
+      "lap": 63,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:50:53",
+      "nBins": 23,
+      "score": {
+        "cls": "WEAK",
+        "tier": "strict",
+        "verdict": "WEAK (2/4 maps)   R arm inbound  via R-in (forward)   2/4 maps   r -0.93..-0.93   n 10   purity 0.90",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "inbound",
+        "nMaps": 2,
+        "corval": [
+          -0.92574675117269123,
+          -0.92572872174212706
+        ],
+        "numstep": [
+          10,
+          10
+        ],
+        "purity": [
+          0.9,
+          0.9
+        ],
+        "via": [
+          "R-in (forward)"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-in r=-0.93 n=10 forward purity 0.90 (110 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-in r=-0.93 n=10 forward purity 0.90 (110 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "no replay"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "no replay"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 33,
+      "startSec": 2206.30005,
+      "endSec": 2206.50005,
+      "lap": 63,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:51:01",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   C arm outbound  via C-out (forward), Center   4/4 maps   r +0.87..+0.97   n 18..21   purity 0.79..0.86",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.871042257044393,
+          0.87648180238975326,
+          0.96952943846761153,
+          0.96726389276045166
+        ],
+        "numstep": [
+          21,
+          21,
+          19,
+          18
+        ],
+        "purity": [
+          0.82051282051282048,
+          0.79487179487179482,
+          0.86486486486486491,
+          0.83783783783783783
+        ],
+        "via": [
+          "C-out (forward)",
+          "Center"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.87 n=21 forward purity 0.82 (195 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.88 n=21 forward purity 0.79 (195 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Center r=+0.97 n=19  purity 0.86 (185 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Center r=+0.97 n=18  purity 0.84 (185 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 34,
+      "startSec": 2210.04005,
+      "endSec": 2210.24005,
+      "lap": 63,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:51:14",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   C arm outbound  via C-out (forward), Center   4/4 maps   r +0.80..+0.95   n 11..14   purity 0.92..0.93",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.9466943967572673,
+          0.94670919967602729,
+          0.80055056184169382,
+          0.80012569177357584
+        ],
+        "numstep": [
+          14,
+          14,
+          11,
+          11
+        ],
+        "purity": [
+          0.93103448275862066,
+          0.93103448275862066,
+          0.92307692307692313,
+          0.92307692307692313
+        ],
+        "via": [
+          "C-out (forward)",
+          "Center"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.95 n=14 forward purity 0.93 (170 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.95 n=14 forward purity 0.93 (170 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Center r=+0.80 n=11  purity 0.92 (155 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Center r=+0.80 n=11  purity 0.92 (155 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 35,
+      "startSec": 2284.99005,
+      "endSec": 2285.19005,
+      "lap": 64,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:51:30",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.94..+0.96   n 21..23   purity 1.00",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.96493774874626725,
+          0.96491404496594813,
+          0.9378838501181006,
+          0.93703877019830262
+        ],
+        "numstep": [
+          21,
+          21,
+          23,
+          23
+        ],
+        "purity": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.96 n=21 forward purity 1.00 (195 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.96 n=21 forward purity 1.00 (195 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.94 n=23  purity 1.00 (200 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.94 n=23  purity 1.00 (200 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Left",
+        "prevEdgeArm": "Right",
+        "hit": true
+      }
+    },
+    {
+      "id": 36,
+      "startSec": 2370.05505,
+      "endSec": 2370.20505,
+      "lap": 67,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:51:57",
+      "nBins": 31,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm inbound  via R-in (forward), Right   4/4 maps   r -0.88..-0.86   n 12..14   purity 0.67..0.83",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "inbound",
+        "nMaps": 4,
+        "corval": [
+          -0.884664875384464,
+          -0.883258316542032,
+          -0.86231850009293676,
+          -0.85712753131602248
+        ],
+        "numstep": [
+          12,
+          13,
+          14,
+          14
+        ],
+        "purity": [
+          0.83333333333333337,
+          0.72413793103448276,
+          0.66666666666666663,
+          0.7
+        ],
+        "via": [
+          "R-in (forward)",
+          "Right"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-in r=-0.88 n=12 forward purity 0.83 (120 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-in r=-0.88 n=13 forward purity 0.72 (145 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Right r=-0.86 n=14  purity 0.67 (150 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Right r=-0.86 n=14  purity 0.70 (150 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 37,
+      "startSec": 2373.09505,
+      "endSec": 2373.29505,
+      "lap": 67,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:52:04",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.95..+0.96   n 13..17   purity 0.77..0.79",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.96077018478073084,
+          0.96066484485793047,
+          0.953876646884543,
+          0.95405062949662878
+        ],
+        "numstep": [
+          13,
+          13,
+          17,
+          17
+        ],
+        "purity": [
+          0.78787878787878785,
+          0.78787878787878785,
+          0.77419354838709675,
+          0.77419354838709675
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.96 n=13 forward purity 0.79 (165 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.96 n=13 forward purity 0.79 (165 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.95 n=17  purity 0.77 (155 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.95 n=17  purity 0.77 (155 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 38,
+      "startSec": 2426.05005,
+      "endSec": 2426.20005,
+      "lap": 69,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:52:22",
+      "nBins": 31,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm outbound  via R-out (forward), Right   4/4 maps   r +0.96..+0.97   n 14..17   purity 1.00",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.97240126431706086,
+          0.97240127467248882,
+          0.9553795567126212,
+          0.955305844541559
+        ],
+        "numstep": [
+          17,
+          17,
+          14,
+          14
+        ],
+        "purity": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "via": [
+          "R-out (forward)",
+          "Right"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-out r=+0.97 n=17 forward purity 1.00 (120 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-out r=+0.97 n=17 forward purity 1.00 (120 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Right r=+0.96 n=14  purity 1.00 (105 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Right r=+0.96 n=14  purity 1.00 (105 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 39,
+      "startSec": 2475.60505,
+      "endSec": 2475.80505,
+      "lap": 70,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:52:51",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.97..+0.98   n 13..16   purity 1.00",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.97017100463134531,
+          0.96941691704096433,
+          0.98349524087012374,
+          0.9818353940180562
+        ],
+        "numstep": [
+          16,
+          16,
+          14,
+          13
+        ],
+        "purity": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.97 n=16 forward purity 1.00 (95 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.97 n=16 forward purity 1.00 (95 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.98 n=14  purity 1.00 (90 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.98 n=13  purity 1.00 (75 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Right",
+        "prevEdgeArm": "Left",
+        "hit": false
+      }
+    },
+    {
+      "id": 40,
+      "startSec": 2837.37505,
+      "endSec": 2837.57505,
+      "lap": 80,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:54:11",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.90..+0.95   n 15..16   purity 0.93..0.95",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.94841716929444719,
+          0.95460291674204478,
+          0.90192112473202213,
+          0.92157896735236888
+        ],
+        "numstep": [
+          16,
+          15,
+          16,
+          15
+        ],
+        "purity": [
+          0.94594594594594594,
+          0.94444444444444442,
+          0.94594594594594594,
+          0.92592592592592593
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.95 n=16 forward purity 0.95 (185 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.95 n=15 forward purity 0.94 (180 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.90 n=16  purity 0.95 (185 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.92 n=15  purity 0.93 (135 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Left",
+        "prevEdgeArm": "Right",
+        "hit": true
+      }
+    },
+    {
+      "id": 41,
+      "startSec": 2903.10505,
+      "endSec": 2903.23505,
+      "lap": 81,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:54:35",
+      "nBins": 27,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm outbound  via R-out (forward), Right   4/4 maps   r +0.95..+0.97   n 13..17   purity 1.00",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.96788276897833236,
+          0.9630460158585159,
+          0.95979387212267286,
+          0.95485387939848532
+        ],
+        "numstep": [
+          14,
+          13,
+          17,
+          16
+        ],
+        "purity": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "via": [
+          "R-out (forward)",
+          "Right"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-out r=+0.97 n=14 forward purity 1.00 (85 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-out r=+0.96 n=13 forward purity 1.00 (80 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Right r=+0.96 n=17  purity 1.00 (95 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Right r=+0.95 n=16  purity 1.00 (90 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 42,
+      "startSec": 2939.03505,
+      "endSec": 2939.14505,
+      "lap": 82,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:54:55",
+      "nBins": 23,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm outbound  via R-out (forward)   2/4 maps   r +0.94..+0.95   n 14   purity 1.00",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "outbound",
+        "nMaps": 2,
+        "corval": [
+          0.936989369419457,
+          0.95375068258722961
+        ],
+        "numstep": [
+          14,
+          14
+        ],
+        "purity": [
+          1,
+          1
+        ],
+        "via": [
+          "R-out (forward)"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-out r=+0.94 n=14 forward purity 1.00 (100 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-out r=+0.95 n=14 forward purity 1.00 (100 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "no replay"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "no replay"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Right",
+        "nextArm": "Right",
+        "prevEdgeArm": "Left",
+        "hit": true
+      }
+    },
+    {
+      "id": 43,
+      "startSec": 2959.02505,
+      "endSec": 2959.15505,
+      "lap": 83,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:55:04",
+      "nBins": 27,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   C arm outbound  via C-out (forward)   2/4 maps   r +0.96..+0.97   n 14   purity 0.95..1.00",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 2,
+        "corval": [
+          0.96786795622554389,
+          0.96252987960016978
+        ],
+        "numstep": [
+          14,
+          14
+        ],
+        "purity": [
+          1,
+          0.95238095238095233
+        ],
+        "via": [
+          "C-out (forward)"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.97 n=14 forward purity 1.00 (105 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.96 n=14 forward purity 0.95 (105 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "no replay"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "no replay"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 44,
+      "startSec": 3146.12005,
+      "endSec": 3146.32005,
+      "lap": 88,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:55:56",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.92..+0.96   n 14..17   purity 0.97..1.00",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.9633622011148939,
+          0.96335969868390126,
+          0.91832317035723454,
+          0.91823403662420588
+        ],
+        "numstep": [
+          14,
+          14,
+          17,
+          17
+        ],
+        "purity": [
+          0.97142857142857142,
+          0.97142857142857142,
+          1,
+          1
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.96 n=14 forward purity 0.97 (175 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.96 n=14 forward purity 0.97 (175 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.92 n=17  purity 1.00 (160 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.92 n=17  purity 1.00 (160 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": true,
+        "replayArm": "Left",
+        "nextArm": "Left",
+        "prevEdgeArm": "Right",
+        "hit": true
+      }
+    },
+    {
+      "id": 45,
+      "startSec": 3164.23505,
+      "endSec": 3164.36505,
+      "lap": 88,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:56:24",
+      "nBins": 27,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   C arm outbound  via C-out (forward), Center   4/4 maps   r +0.81..+0.91   n 10..14   purity 0.64..0.82",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.914142131230314,
+          0.9125734531527252,
+          0.82032389570332487,
+          0.813183160952284
+        ],
+        "numstep": [
+          10,
+          10,
+          14,
+          14
+        ],
+        "purity": [
+          0.64,
+          0.64,
+          0.81818181818181823,
+          0.81818181818181823
+        ],
+        "via": [
+          "C-out (forward)",
+          "Center"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.91 n=10 forward purity 0.64 (125 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.91 n=10 forward purity 0.64 (125 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Center r=+0.82 n=14  purity 0.82 (110 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Center r=+0.81 n=14  purity 0.82 (110 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 46,
+      "startSec": 3193.99005,
+      "endSec": 3194.24005,
+      "lap": 89,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:56:41",
+      "nBins": 51,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   R arm outbound  via R-out (forward), Right   4/4 maps   r +0.96..+0.98   n 20..24   purity 0.88..0.97",
+        "arm": 3,
+        "armName": "Right",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.959971809502443,
+          0.96027088244819214,
+          0.978588552727404,
+          0.97374711404947334
+        ],
+        "numstep": [
+          20,
+          20,
+          24,
+          23
+        ],
+        "purity": [
+          0.96875,
+          0.96875,
+          0.91176470588235292,
+          0.88235294117647056
+        ],
+        "via": [
+          "R-out (forward)",
+          "Right"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "R-out r=+0.96 n=20 forward purity 0.97 (160 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "R-out r=+0.96 n=20 forward purity 0.97 (160 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Right r=+0.98 n=24  purity 0.91 (170 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Right r=+0.97 n=23  purity 0.88 (170 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 47,
+      "startSec": 3367.03505,
+      "endSec": 3367.18505,
+      "lap": 93,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:57:18",
+      "nBins": 31,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   C arm outbound  via C-out (forward), Center   4/4 maps   r +0.96..+0.97   n 16   purity 0.93..0.97",
+        "arm": 2,
+        "armName": "Center",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.95954356285829268,
+          0.95920913580056577,
+          0.97099866329484308,
+          0.97000859805498352
+        ],
+        "numstep": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "purity": [
+          0.96666666666666667,
+          0.96666666666666667,
+          0.93333333333333335,
+          0.93333333333333335
+        ],
+        "via": [
+          "C-out (forward)",
+          "Center"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "C-out r=+0.96 n=16 forward purity 0.97 (150 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "C-out r=+0.96 n=16 forward purity 0.97 (150 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Center r=+0.97 n=16  purity 0.93 (150 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Center r=+0.97 n=16  purity 0.93 (150 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 48,
+      "startSec": 3421.58505,
+      "endSec": 3421.78505,
+      "lap": 95,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:57:33",
+      "nBins": 41,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   L arm outbound  via L-out (forward), Left   4/4 maps   r +0.93..+0.98   n 15..16   purity 0.78..0.81",
+        "arm": 1,
+        "armName": "Left",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.92718987690626786,
+          0.92718345082634346,
+          0.98107894738799462,
+          0.98207657472112664
+        ],
+        "numstep": [
+          16,
+          16,
+          15,
+          15
+        ],
+        "purity": [
+          0.81081081081081086,
+          0.81081081081081086,
+          0.78378378378378377,
+          0.78378378378378377
+        ],
+        "via": [
+          "L-out (forward)",
+          "Left"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "L-out r=+0.93 n=16 forward purity 0.81 (185 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "L-out r=+0.93 n=16 forward purity 0.81 (185 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Left r=+0.98 n=15  purity 0.78 (185 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Left r=+0.98 n=15  purity 0.78 (185 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    },
+    {
+      "id": 49,
+      "startSec": 3422.04505,
+      "endSec": 3422.16505,
+      "lap": 95,
+      "grade": "solid",
+      "note": "",
+      "created": "30-Nov-2026 14:57:46",
+      "nBins": 25,
+      "score": {
+        "cls": "CLEAR",
+        "tier": "strict",
+        "verdict": "CLEAR   wheel outbound  via Wheel, Whl-aftL   4/4 maps   r +0.85..+0.90   n 9..11   purity 0.76..1.00",
+        "arm": 0,
+        "armName": "Wheel",
+        "direction": "outbound",
+        "nMaps": 4,
+        "corval": [
+          0.89584239614343553,
+          0.87379752419429391,
+          0.845687237021543,
+          0.87257371910371062
+        ],
+        "numstep": [
+          9,
+          9,
+          11,
+          9
+        ],
+        "purity": [
+          0.79166666666666663,
+          1,
+          0.76,
+          1
+        ],
+        "via": [
+          "Wheel",
+          "Whl-aftL"
+        ],
+        "bestPerMap": [
+          {
+            "map": "6-arm, 1 wheel",
+            "best": "Wheel r=+0.90 n=9  purity 0.79 (120 ms)"
+          },
+          {
+            "map": "6-arm, 3 context wheels",
+            "best": "Whl-aftL r=+0.87 n=9  purity 1.00 (75 ms)"
+          },
+          {
+            "map": "3-arm bidir, 1 wheel",
+            "best": "Wheel r=+0.85 n=11  purity 0.76 (125 ms)"
+          },
+          {
+            "map": "3-arm bidir, 3 context wheels",
+            "best": "Whl-aftL r=+0.87 n=9  purity 1.00 (75 ms)"
+          }
+        ]
+      },
+      "center": {
+        "counted": false
+      }
+    }
+  ]
+}
